@@ -41,7 +41,7 @@ Pages compose feature components. Keep screen state with its owner and state sha
 
 ## Backend
 
-- `npm run dev` starts Vite on `localhost:5173` and Express on `localhost:3001` with the default configuration. Vite proxies `/api` requests to Express so browser clients use the app's origin. `GET /api/health` reports API availability. Keep the proxy target and `CLIENT_ORIGIN` aligned with local port changes.
+- `pnpm dev` starts Vite on `localhost:5173` and Express on `localhost:3001` with the default configuration. Vite proxies `/api` requests to Express so browser clients use the app's origin. `GET /api/health` reports API availability. Keep the proxy target and `CLIENT_ORIGIN` aligned with local port changes.
 - Planned Express routes are `POST /api/interviews`, `POST /api/transcript`, `POST /api/fact-check`, and `GET /api/interviews/:id/summary`. Put request and response handling in `server/routes/` and domain work in `server/services/`. The MVP will keep interview state in memory.
 - Configure `OPENAI_API_KEY` and `TAVILY_API_KEY` in the backend `.env` using `.env.example` as the template. Keep keys out of browser code, `VITE_*` variables, and Git.
 

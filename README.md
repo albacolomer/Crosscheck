@@ -31,14 +31,14 @@ Built with Codex.
  
 ## Run it locally
  
-Requires Node.js 22.12 or later.
+Requires Node.js 22.12 or later and pnpm 12.25.1 (run `corepack enable` once and the version in `package.json` is used automatically).
  
 ```bash
 git clone https://github.com/albacolomer/Crosscheck.git
 cd Crosscheck
-npm ci
+pnpm install --frozen-lockfile
 cp .env.example .env   # add OPENAI_API_KEY and TAVILY_API_KEY
-npm run dev
+pnpm dev
 ```
  
 The frontend runs at `http://localhost:5173` and the backend at `http://localhost:3001`. The UI works with mock data without API keys. Allow microphone access to try live transcription.

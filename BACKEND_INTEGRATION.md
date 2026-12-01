@@ -36,4 +36,4 @@ Set `AI_PIPELINE_MODULE` in the local backend environment to the module exposing
 
 ## Local verification
 
-Install the dependencies with `npm ci`, start the application with `npm run dev`, and run `npm run lint` and `npm run build`. Check `GET /api/health`, create an interview, and submit one segment first as a partial and then as a final. Replay the final with the same ID and verify the job count stays unchanged. End the interview and confirm the summary includes only completed checks from that interview.
+Install the dependencies with `pnpm install --frozen-lockfile`, start the application with `pnpm dev`, and run `pnpm lint` and `pnpm build`. Check `GET /api/health`, create an interview, and submit one segment first as a partial and then as a final. Replay the final with the same ID and verify the job count stays unchanged. End the interview and confirm the summary includes only completed checks from that interview.
