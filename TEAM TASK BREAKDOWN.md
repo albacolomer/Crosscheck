@@ -54,33 +54,33 @@ Each person should:
 
 ### Local PC setup — all five people
 
-Every person uses the same project dependencies; there are no per-role global packages to install. Each PC needs Node.js 22.12 or newer (with npm), Git, and an editor such as VS Code. React, Vite, Tailwind, shadcn/ui, Express, OpenAI SDK, and Tavily SDK are installed from the repository lockfile, not globally.
+Every person uses the same project dependencies; there are no per-role global packages to install. Each PC needs Node.js 22.12 or newer (pnpm 12.25.1 comes with it through Corepack: run `corepack enable` once, or install pnpm yourself), Git, and an editor such as VS Code. React, Vite, Tailwind, shadcn/ui, Express, OpenAI SDK, and Tavily SDK are installed from the repository lockfile, not globally.
 
 From PowerShell, each person clones the team's repository once, then prepares their local checkout:
 
 ```powershell
 git clone <REPOSITORY_URL>
 cd Crosscheck
-npm ci
+pnpm install --frozen-lockfile
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
-npm run dev
+pnpm dev
 ```
 
 If the repository is already cloned, skip `git clone` and `cd`. Frontend is at `http://localhost:5173`; backend is at `http://localhost:3001`. Verify backend at `http://localhost:3001/api/health`. Do not overwrite an existing `.env`.
 
 | Person | Extra local setup/actions |
 |---|---|
-| 1 — Preparation UI | No API keys needed while using mock data. Run `npm run dev` and build against the shared types. |
-| 2 — Live dashboard UI | No API keys needed while using mock data. Run `npm run dev`; use mock transcript and claim cards until integrations arrive. |
+| 1 — Preparation UI | No API keys needed while using mock data. Run `pnpm dev` and build against the shared types. |
+| 2 — Live dashboard UI | No API keys needed while using mock data. Run `pnpm dev`; use mock transcript and claim cards until integrations arrive. |
 | 3 — Audio | Test in a browser and grant microphone permission. If running the OpenAI transcription backend locally, add the provided `OPENAI_API_KEY` to `.env`. |
 | 4 — AI pipeline | Add the provided `OPENAI_API_KEY` and `TAVILY_API_KEY` to the local `.env` to run live extraction and search. |
-| 5 — Backend/integration | Run both services with `npm run dev`. Add the keys needed by any connected services in the local `.env`; coordinate with Person 4. |
+| 5 — Backend/integration | Run both services with `pnpm dev`. Add the keys needed by any connected services in the local `.env`; coordinate with Person 4. |
 
 The demo PC needs the keys for every live service used in the demo. The team coordinator must provide credentials through an approved secure channel. Never commit `.env`, paste secrets into source code, or use `VITE_*` variables for secrets. If keys are unavailable, keep using mocks and report which secret is missing; do not fabricate credentials.
 
 ### What Codex should do when this guide is read
 
-Codex should prepare the current checkout without asking the team to repeat setup steps: inspect available Node/npm and Git versions, run `npm ci`, create `.env` from `.env.example` only when `.env` does not exist, and start `npm run dev` so the person can begin work. It may run `npm run build` to check a change. It must preserve existing `.env` contents and must not invent, expose, or commit secrets. If a required global tool or API credential is absent, explain exactly what the person must install or obtain, and continue any work that does not depend on it. Follow the person's assigned role and file ownership when making code changes.
+Codex should prepare the current checkout without asking the team to repeat setup steps: inspect available Node, pnpm and Git versions, run `pnpm install --frozen-lockfile`, create `.env` from `.env.example` only when `.env` does not exist, and start `pnpm dev` so the person can begin work. It may run `pnpm build` to check a change. It must preserve existing `.env` contents and must not invent, expose, or commit secrets. If a required global tool or API credential is absent, explain exactly what the person must install or obtain, and continue any work that does not depend on it. Follow the person's assigned role and file ownership when making code changes.
 
 ---
 
